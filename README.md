@@ -1,11 +1,11 @@
 
 # 🧬 Pancreatic Cancer Survival Prediction Tool
 
+![Shiny app screenshot](./assets/app_screenshot.png)
+
 This Shiny application provides **personalized survival predictions** for pancreatic cancer patients based on tumor gene expression data. The tool integrates random survival forest–based feature selection with a **CoxBoost survival model**, offering interpretability and clinical relevance for precision oncology.
 
 Built using high-throughput GEO datasets, the app enables users to explore survival-associated expression trends, inspect model diagnostics, and predict patient-specific survival curves interactively.
-
-![screenshot](./assets/app_screenshot.png)
 
 ---
 
@@ -32,12 +32,26 @@ Built using high-throughput GEO datasets, the app enables users to explore survi
 
 ---
 
+## 📈 Results
+
+On the held-out test set, the final CoxBoost model achieved:
+
+- **C-index: 0.722** — the probability that, for a randomly chosen pair of patients, the model ranks the patient who experiences the event first as higher risk; 0.5 is chance and 1.0 is perfect discrimination.
+- **Brier score: 0.144** — the integrated Brier score measures the squared difference between predicted survival probabilities and observed outcomes over time; lower values indicate better calibration and accuracy.
+- **AUC: 0.859** (95% CI: 0.657–1) — the area under the ROC curve for 12-month mortality prediction, measuring how well the model separates patients who died within 12 months from those who did not; 0.5 is chance and 1.0 is perfect discrimination.
+
+![Kaplan-Meier survival curves by predicted risk group](./assets/km_survival_plot.png)
+
+*Kaplan-Meier survival curves for the predicted high-risk and low-risk groups (log-rank p = 0.047).*
+
+---
+
 ## 📁 Project Structure
 
 ```
 .
 ├── app.R                       # Main Shiny app launcher and model loader
-├── environment_image.RData    # Serialized environment including CoxBoost model
+├── environment_image.RData    # Generated on first run; cached environment and CoxBoost model
 ├── assets/                    # Screenshots and image assets
 ├── GEO_data/                  # Auto-downloaded and cached GEO datasets
 ├── patient_data/              # Demo CSV files for patient input
@@ -74,8 +88,8 @@ gene_id,expression
 1. Clone the repository:
 
 ```bash
-git clone https://github.com/BobDylanSamsung/DATA3888.git
-cd DATA3888
+git clone https://github.com/BobDylanSamsung/pancreatic-cancer-survival.git
+cd pancreatic-cancer-survival
 ```
 
 2. Install required R packages:
@@ -99,7 +113,7 @@ shiny::runApp()
 - On first run, the app:
   - Downloads GEO data (`GSE28735`, `GSE62452`)
   - Runs EDA, feature selection, and model training
-  - Caches the trained model in `environment_image.RData` for faster future launches
+  - Generates `environment_image.RData` on first run and caches the trained model there for faster future launches
 
 ---
 
@@ -137,7 +151,7 @@ The app consists of 4 main tabs:
 
 This application was developed by the **BIOMED 8** team:
 
-- **Dylan**: Mathematics and Computer Science
+- **Dylan**: Mathematics and Computer Science — Led technical development: modelling pipeline, feature selection and Shiny app architecture
 - **Howard**: Data Science
 - **Shuhan**: Data Science
 - **Cherry**: Finance and Data Science
