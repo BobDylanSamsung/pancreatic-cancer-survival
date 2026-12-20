@@ -74,8 +74,8 @@ gene_id,expression
 1. Clone the repository:
 
 ```bash
-git clone https://github.com/BobDylanSamsung/DATA3888.git
-cd DATA3888
+git clone https://github.com/BobDylanSamsung/pancreatic-cancer-survival.git
+cd pancreatic-cancer-survival
 ```
 
 2. Install required R packages:
