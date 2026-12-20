@@ -51,7 +51,7 @@ On the held-out test set, the final CoxBoost model achieved:
 ```
 .
 ├── app.R                       # Main Shiny app launcher and model loader
-├── environment_image.RData    # Serialized environment including CoxBoost model
+├── environment_image.RData    # Generated on first run; cached environment and CoxBoost model
 ├── assets/                    # Screenshots and image assets
 ├── GEO_data/                  # Auto-downloaded and cached GEO datasets
 ├── patient_data/              # Demo CSV files for patient input
@@ -113,7 +113,7 @@ shiny::runApp()
 - On first run, the app:
   - Downloads GEO data (`GSE28735`, `GSE62452`)
   - Runs EDA, feature selection, and model training
-  - Caches the trained model in `environment_image.RData` for faster future launches
+  - Generates `environment_image.RData` on first run and caches the trained model there for faster future launches
 
 ---
 
