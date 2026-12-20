@@ -1,6 +1,6 @@
 archive
 archive/*
-environment_image.Rdata
+environment_image.RData
 .Renviron
 .RData
 .Rhistory
