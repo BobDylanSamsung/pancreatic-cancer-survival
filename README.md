@@ -1,11 +1,11 @@
 
 # 🧬 Pancreatic Cancer Survival Prediction Tool
 
+![Shiny app screenshot](./assets/app_screenshot.png)
+
 This Shiny application provides **personalized survival predictions** for pancreatic cancer patients based on tumor gene expression data. The tool integrates random survival forest–based feature selection with a **CoxBoost survival model**, offering interpretability and clinical relevance for precision oncology.
 
 Built using high-throughput GEO datasets, the app enables users to explore survival-associated expression trends, inspect model diagnostics, and predict patient-specific survival curves interactively.
-
-![screenshot](./assets/app_screenshot.png)
 
 ---
 
@@ -29,6 +29,20 @@ Built using high-throughput GEO datasets, the app enables users to explore survi
   - Top Contributing Genes
   - Risk Percentile Visualization
   - Gene Expression Radar Chart
+
+---
+
+## 📈 Results
+
+On the held-out test set, the final CoxBoost model achieved:
+
+- **C-index: 0.722** — the probability that, for a randomly chosen pair of patients, the model ranks the patient who experiences the event first as higher risk; 0.5 is chance and 1.0 is perfect discrimination.
+- **Brier score: 0.144** — the integrated Brier score measures the squared difference between predicted survival probabilities and observed outcomes over time; lower values indicate better calibration and accuracy.
+- **AUC: 0.859** (95% CI: 0.657–1) — the area under the ROC curve for 12-month mortality prediction, measuring how well the model separates patients who died within 12 months from those who did not; 0.5 is chance and 1.0 is perfect discrimination.
+
+![Kaplan-Meier survival curves by predicted risk group](./assets/km_survival_plot.png)
+
+*Kaplan-Meier survival curves for the predicted high-risk and low-risk groups (log-rank p = 0.047).*
 
 ---
 
