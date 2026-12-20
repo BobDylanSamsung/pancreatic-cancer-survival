@@ -151,7 +151,7 @@ The app consists of 4 main tabs:
 
 This application was developed by the **BIOMED 8** team:
 
-- **Dylan**: Mathematics and Computer Science
+- **Dylan**: Mathematics and Computer Science — Led technical development: modelling pipeline, feature selection and Shiny app architecture
 - **Howard**: Data Science
 - **Shuhan**: Data Science
 - **Cherry**: Finance and Data Science
